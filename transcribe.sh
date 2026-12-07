@@ -9,7 +9,8 @@
 set -euo pipefail
 
 # --- CONFIG ---
-WHISPER_ROOT="${HOME}/github.com/ggerganov/whisper.cpp"
+# Your whisper.cpp checkout; set WHISPER_ROOT in the environment to use another one.
+WHISPER_ROOT="${WHISPER_ROOT:-${HOME}/github.com/ggerganov/whisper.cpp}"
 PGM="${WHISPER_ROOT}/build/bin/whisper-cli"
 MODEL="${WHISPER_ROOT}/models/ggml-medium.en.bin"
 
