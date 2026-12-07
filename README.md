@@ -53,10 +53,11 @@ This will:
 ### 2. Configure script paths
 
 **In `transcribe.sh`**, update the following variables at the top of
-the script to match your local whisper.cpp installation:
+the script to match your local whisper.cpp installation, or set `WHISPER_ROOT`
+in your environment:
 
 ```bash
-WHISPER_ROOT="${HOME}/github.com/ggerganov/whisper.cpp"
+WHISPER_ROOT="${WHISPER_ROOT:-${HOME}/github.com/ggerganov/whisper.cpp}"
 PGM="${WHISPER_ROOT}/build/bin/whisper-cli"
 MODEL="${WHISPER_ROOT}/models/ggml-medium.en.bin"
 ```
@@ -66,7 +67,7 @@ MODEL="${WHISPER_ROOT}/models/ggml-medium.en.bin"
 - `MODEL` must point to the GGML model file you want to use (e.g., `ggml-medium.en.bin`).
 
 > [!Note]
-> In `SKILL.md`, the paths to `transcribe.sh` and `ANALYSIS_PROMPT.md` are referenced as instructions for Claude. If you clone this repository to a location other than `~/github.com/jftuga/transcript-critic/`, update those paths in `SKILL.md` accordingly.
+> In `SKILL.md`, the paths to `transcribe.sh` and `ANALYSIS_PROMPT.md` are referenced as instructions for Claude. `install.sh` writes the location of your clone into the installed copy, so the repository can live anywhere; run it again if you move it.
 
 ## Usage
 
@@ -159,7 +160,7 @@ without prompting. Empty-line removal from `.vtt` files is handled directly by
 `transcribe.sh`, so no separate Bash permission is needed.
 
 > [!Note]
-> If you cloned this repository to a different path, update the `Read(...)` rule accordingly.
+> `install.sh` writes the rule for wherever you cloned this repository. A clone outside your home directory gets an absolute rule such as `Read(//opt/transcript-critic/**)`.
 
 ## Personal Project Disclosure
 
